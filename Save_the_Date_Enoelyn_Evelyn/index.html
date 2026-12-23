@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#283822">
+
+<title>Save the Date | Enoelyn &amp; Evelyn</title>
+
+<meta name="description" content="Reserve esta data e celebre conosco.">
+
+<!-- PRÉVIA DO LINK NO WHATSAPP -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://enoelyn-evelyn.vercel.app/">
+<meta property="og:title" content="Save the Date | Enoelyn &amp; Evelyn">
+<meta property="og:description" content="A contagem regressiva começou! Reserve esta data e celebre conosco.">
+<meta property="og:image" content="https://enoelyn-evelyn.vercel.app/icone.png">
+<meta property="og:image:secure_url" content="https://enoelyn-evelyn.vercel.app/icone.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="702">
+<meta property="og:image:height" content="702">
+<meta property="og:image:alt" content="Envelope verde com selo dourado de Medicina">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://enoelyn-evelyn.vercel.app/icone.png">
+<link rel="icon" type="image/png" href="icone.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+
+// =========================================
+// PERSONALIZAÇÃO DO FORMANDO
+// =========================================
+
+const convite = {
+
+  nome: "Enoelyn Fonseca",
+  nome2: "& Evelyn Ribeiro",
+  marca: "Enoelyn & Evelyn",
+  curso: "Medicina",
+  foto: "foto.png",
+  whatsapp: "559881430923",
+
+  fundoFinal: "paginacao.webp",
+  dataBaile: "2027-01-16T21:00:00-03:00",
+  zoomFoto: 1.045,
+
+  corFundo: "#061910",
+  corMusgo: "#283822",
+  corDestaque: "#dfbb7b",
+
+  fundoFoto: "#ffffff",
+  posicaoFoto: "50% 50%",
+  deslocamentoFoto: "0%",
+  arteCompleta: false,
+
+  envelope: [
+    "01.webp",
+    "02.webp",
+    "03.webp",
+    "04.webp",
+    "05.webp"
+  ],
+
+  tempoFrame: 90,
+  tempoDeslizamento: 560
+
+};
+
+</script>
+
+<style>
+
+/* =========================================
+   BASE
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.travado,
+body.travado {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  background: #020a06;
+  color: #f4efe5;
+  font-family: 'Montserrat', sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+/* =========================================
+   CARREGAMENTO
+========================================= */
+
+.carregamento {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: var(--musgo);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  transition: opacity .6s, visibility .6s;
+}
+
+.carregamento.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.carregamento-nome {
+  font-family: 'Great Vibes', cursive;
+  font-size: 58px;
+  color: var(--destaque);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  margin-top: 30px;
+
+  border: 1px solid #dfbb7b40;
+  border-top-color: var(--destaque);
+  border-radius: 50%;
+
+  animation: girar 1s linear infinite;
+}
+
+.carregamento-texto {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--destaque);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   PRIMEIRA TELA
+========================================= */
+
+.capa {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--fundo-foto);
+}
+
+/* =========================================
+   FOTO ATRÁS DO ENVELOPE
+========================================= */
+
+.foto {
+  position: absolute;
+  z-index: 0;
+
+  top: var(--deslocamento);
+  left: 0;
+
+  width: 100%;
+  height: calc(100% - var(--deslocamento));
+
+  object-fit: cover;
+  object-position: var(--posicao);
+
+  opacity: 1;
+  display: block;
+}
+
+/* ZOOM DE DESTAQUE APÓS A SAÍDA DO ENVELOPE */
+
+.capa.abertura-finalizada .foto {
+  transform-origin: 50% 50%;
+  animation: zoomDestaque 1.6s cubic-bezier(.22,.61,.36,1) both;
+}
+
+@keyframes zoomDestaque {
+  from { transform: scale(1); }
+  to { transform: scale(var(--zoom-foto, 1.11)); }
+}
+
+/* =========================================
+   TONALIDADE VERDE-MUSGO
+========================================= */
+
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: var(--musgo);
+
+  opacity: .12;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.capa.revelada::after {
+  animation: revelarFoto 1.5s ease-out forwards;
+}
+
+@keyframes revelarFoto {
+
+  from {
+    opacity: .12;
+  }
+
+  to {
+    opacity: .035;
+  }
+
+}
+
+/* =========================================
+   IDENTIDADE VISUAL
+========================================= */
+
+.identidade {
+  position: absolute;
+  inset: 40% 0 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding: 30px 20px 90px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(10, 22, 12, .35) 45%,
+    rgba(5, 15, 8, .94)
+  );
+
+  text-align: center;
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.capa.revelada .identidade {
+  animation: revelarTexto 1.5s .3s ease forwards;
+}
+
+@keyframes revelarTexto {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.save-capa {
+  position: absolute;
+  top: max(26px, calc(env(safe-area-inset-top, 0px) + 12px));
+  left: 0;
+  right: 0;
+  z-index: 2;
+
+  color: #000000;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.capa.revelada .save-capa {
+  animation: revelarTexto 1.5s ease forwards;
+}
+
+/* NOME CURSIVO DOURADO */
+
+.nome {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(72px, 23vw, 105px);
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: var(--destaque);
+
+  text-shadow:
+    0 3px 12px rgba(0, 0, 0, .3);
+}
+
+.curso {
+  margin-top: 10px;
+  letter-spacing: 6px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--destaque);
+}
+
+/* CONTAGEM REGRESSIVA */
+
+.contagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 22px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.contagem-legenda {
+  margin-bottom: 8px;
+  color: var(--destaque);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+.contagem-valores {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 7px;
+}
+
+.contagem-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contagem-numero {
+  color: #f4efe5;
+  font-size: clamp(19px, 5.7vw, 26px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.contagem-unidade {
+  color: var(--destaque);
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+@media (max-height: 700px) {
+  .identidade { padding-bottom: 70px; }
+  .nome { font-size: clamp(65px, 19vw, 90px); }
+  .contagem { margin-top: 14px; }
+}
+
+/* =========================================
+   ENVELOPE TRANSPARENTE
+========================================= */
+
+.envelope {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+
+  -webkit-appearance: none;
+  appearance: none;
+
+  border: none;
+  padding: 0;
+
+  background: transparent;
+
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  opacity: 1;
+}
+
+.frame-envelope {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  background: transparent;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-envelope.ativo {
+  opacity: 1;
+}
+
+.envelope.deslizando {
+
+  transition: transform var(--tempo-deslize)
+              cubic-bezier(.55,.05,.35,1);
+
+  transform: translateY(115%);
+
+  pointer-events: none;
+}
+
+.envelope.finalizado {
+  display: none;
+}
+
+/* =========================================
+   TOQUE PARA REVELAR
+========================================= */
+
+.toque-revelar {
+  position: absolute;
+  z-index: 20;
+
+  bottom: 30px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 17px 24px;
+  min-width: 220px;
+
+  background: rgba(6, 20, 10, .88);
+
+  border: 1px solid var(--destaque);
+  border-radius: 40px;
+
+  color: var(--destaque);
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.toque-revelar.oculto {
+  display: none;
+}
+
+/* =========================================
+   SETA PARA ROLAR
+========================================= */
+
+.seta {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 20px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  opacity: 0;
+
+  transition: opacity .5s;
+}
+
+.capa.revelada .seta {
+  opacity: 1;
+}
+
+.seta::after {
+  content: "";
+
+  width: 15px;
+  height: 15px;
+
+  border-right: 2px solid var(--destaque);
+  border-bottom: 2px solid var(--destaque);
+
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   SEGUNDA TELA COM FUNDO PERSONALIZADO
+========================================= */
+
+.informacoes {
+  position: relative;
+
+  min-height: 100svh;
+  padding: 65px 30px;
+
+  background-color: var(--fundo);
+  background-image: var(--fundo-final);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.informacoes::before {
+  display: none;
+}
+
+.save {
+  font-size: 18px;
+  letter-spacing: 5px;
+  color: var(--destaque);
+}
+
+.separador {
+  width: 1px;
+  height: 24px;
+
+  background: var(--destaque);
+
+  margin: 20px 0;
+}
+
+.data {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 86px;
+  line-height: .8;
+  letter-spacing: -4px;
+}
+
+.baile {
+  margin-top: 35px;
+
+  color: var(--destaque);
+
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.local {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.eventos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px;
+
+  width: 100%;
+  margin-top: 35px;
+}
+
+.evento h2 {
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--destaque);
+
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+.evento p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   BOTÃO DE CONFIRMAÇÃO
+========================================= */
+
+.botao {
+  display: block;
+
+  width: 100%;
+  margin-top: 35px;
+  padding: 19px 10px;
+
+  border: 1px solid var(--destaque);
+
+  background: rgba(2, 13, 8, .45);
+
+  color: var(--destaque);
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.botao:hover {
+  background: var(--destaque);
+  color: var(--fundo);
+}
+
+.assinatura {
+  margin-top: 18px;
+
+  color: var(--destaque);
+
+  font-size: 12px;
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spinner {
+    animation: none;
+  }
+
+  .capa.abertura-finalizada .foto {
+    animation: none;
+    transform: none;
+  }
+
+  .envelope.deslizando {
+    transition: none;
+  }
+
+  .capa.revelada::after {
+    animation: none;
+    opacity: .035;
+  }
+
+  .capa.revelada .identidade,
+  .capa.revelada .save-capa {
+    animation: none;
+    opacity: 1;
+  }
+
+}
+
+
+/* IDENTIDADE BOTÂNICA — ENOELYN & EVELYN */
+.logo-loading { width: 138px; height: 138px; object-fit: contain; }
+.carregamento-nome { font-size: clamp(31px, 9vw, 45px); color: #f5f1e8; }
+.spinner { margin-top: 22px; }
+.save-capa {
+  top: max(10px, env(safe-area-inset-top, 0px));
+  font-size: 12px;
+  letter-spacing: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  color: #172315;
+}
+.save-capa img { display: block; width: clamp(70px, 11svh, 105px); height: auto; }
+.identidade {
+  inset: 57% 0 0;
+  padding: 10px 12px max(56px, calc(env(safe-area-inset-bottom, 0px) + 40px));
+  background: linear-gradient(transparent, rgba(7,20,12,.36) 35%, rgba(5,15,8,.94));
+}
+.nome { font-size: clamp(34px, 9.3vw, 49px); line-height: 1.04; }
+.nome span { display: block; white-space: nowrap; }
+.curso { font-size: 11px; letter-spacing: 5px; margin-top: 10px; }
+.contagem { margin-top: 14px; }
+.seta { bottom: 9px; }
+.informacoes {
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: clamp(112px, 16svh, 150px) 27px;
+  background: #fffefb;
+  color: #263a29;
+}
+.informacoes::before, .informacoes::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(100px, 15svh, 142px);
+  background-image: var(--fundo-final);
+  background-size: 122% auto;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+.informacoes::before {
+  top: 0;
+  background-position: center top;
+  mask-image: linear-gradient(#000 58%, transparent);
+  -webkit-mask-image: linear-gradient(#000 58%, transparent);
+}
+.informacoes::after {
+  bottom: 0;
+  background-position: center bottom;
+  mask-image: linear-gradient(transparent, #000 42%);
+  -webkit-mask-image: linear-gradient(transparent, #000 42%);
+}
+.informacoes .save { font-size: 13px; color: #536748; letter-spacing: 4px; }
+.informacoes .separador { background: #b7a36d; height: 18px; margin: 16px 0; }
+.informacoes .data { font-size: 76px; line-height: .78; color: #28432f; }
+.informacoes .baile { color: #28432f; font-size: 17px; margin-top: 27px; letter-spacing: 2px; }
+.informacoes .local { font-size: 12px; }
+.informacoes .eventos { gap: 12px; margin-top: 26px; }
+.informacoes .evento h2 { font-size: 12px; color: #486349; }
+.informacoes .evento p { font-size: 12px; }
+.informacoes .botao { background: #28432f; color: #fffefb; border: 1px solid #28432f; margin-top: 28px; border-radius: 3px; letter-spacing: 1px; }
+.informacoes .botao:hover, .informacoes .botao:focus-visible { background: #426448; }
+.informacoes .assinatura { font-size: 10px; color: #536748; letter-spacing: 2px; }
+@media (max-height: 690px) {
+  .identidade { padding-bottom: 44px; }
+  .nome { font-size: clamp(30px, 8.4vw, 43px); }
+  .contagem { margin-top: 8px; }
+  .contagem-legenda { margin-bottom: 5px; }
+  .curso { margin-top: 6px; }
+  .seta { bottom: 2px; }
+}
+</style>
+</head>
+
+<body class="travado">
+
+<!-- TELA DE CARREGAMENTO -->
+
+<div class="carregamento" id="carregamento" role="status">
+
+  <img class="logo-loading" src="logo-branca.png" alt="" aria-hidden="true">
+  <div class="carregamento-nome" id="marcaLoading"></div>
+
+  <div class="spinner" aria-hidden="true"></div>
+
+  <p class="carregamento-texto">CARREGANDO</p>
+
+</div>
+
+<main>
+
+  <!-- PRIMEIRA TELA -->
+
+  <section class="capa" id="capa">
+
+    <img id="foto" class="foto" alt="Enoelyn Fonseca e Evelyn Ribeiro com suas becas de formatura">
+
+    <div class="save-capa"><p>SAVE THE DATE</p><img src="logo-preta.png" alt="Monograma floral E"></div>
+
+    <div class="identidade" id="identidade">
+
+      <h1 class="nome" id="nome"><span id="nome1"></span><span id="nome2"></span></h1>
+
+      <p class="curso" id="curso"></p>
+
+      <div class="contagem" id="contagem-regressiva"
+           role="timer" aria-label="Contagem regressiva para o baile de formatura">
+
+        <p class="contagem-legenda" id="contagem-legenda">FALTAM</p>
+        <div class="contagem-valores" id="contagem-valores">
+          <div class="contagem-item">
+            <span class="contagem-numero" id="dias">000</span>
+            <span class="contagem-unidade">DIAS</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="horas">00</span>
+            <span class="contagem-unidade">HORAS</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="minutos">00</span>
+            <span class="contagem-unidade">MIN</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="segundos">00</span>
+            <span class="contagem-unidade">SEG</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="#informacoes"
+       class="seta"
+       aria-label="Ver informações"></a>
+
+    <!-- ENVELOPE -->
+
+    <button class="envelope" id="envelope"
+            aria-label="Toque para abrir o convite"
+            disabled>
+
+      <span class="toque-revelar" id="toque">
+        TOQUE PARA REVELAR
+      </span>
+
+    </button>
+
+  </section>
+
+  <!-- SEGUNDA TELA -->
+
+  <section class="informacoes" id="informacoes">
+
+    <p class="save">SAVE THE DATE</p>
+
+    <div class="separador"></div>
+
+    <div class="data">
+      16<br>
+      01<br>
+      27
+    </div>
+
+    <h2 class="baile">BAILE DE FORMATURA</h2>
+
+    <p class="local">
+      SÃO LUÍS HALL | SHOPPING SÃO LUÍS
+    </p>
+
+    <div class="eventos">
+
+      <div class="evento">
+        <h2>CULTO ECUMÊNICO</h2>
+        <p>12 • 01 • 2027</p>
+      </div>
+
+      <div class="evento">
+        <h2>COLAÇÃO DE GRAU</h2>
+        <p>13 • 01 • 2027</p>
+      </div>
+
+    </div>
+
+    <a class="botao" id="whatsapp"
+       target="_blank" rel="noopener noreferrer">
+      CONFIRME SUA PRESENÇA
+    </a>
+
+    <p class="assinatura" id="assinatura"></p>
+
+  </section>
+
+</main>
+
+<script>
+
+// =========================================
+// PERSONALIZAÇÃO AUTOMÁTICA
+// =========================================
+
+const raiz = document.documentElement.style;
+
+raiz.setProperty('--fundo', convite.corFundo);
+
+raiz.setProperty('--musgo', convite.corMusgo);
+
+raiz.setProperty('--destaque', convite.corDestaque);
+
+raiz.setProperty('--fundo-foto', convite.fundoFoto);
+
+raiz.setProperty('--posicao', convite.posicaoFoto);
+
+raiz.setProperty('--deslocamento', convite.deslocamentoFoto);
+raiz.setProperty('--zoom-foto', convite.zoomFoto);
+
+raiz.setProperty(
+  '--fundo-final',
+  'url("' + convite.fundoFinal + '")'
+);
+
+raiz.setProperty(
+  '--tempo-deslize',
+  convite.tempoDeslizamento + 'ms'
+);
+
+document.documentElement.classList.add('travado');
+
+document.title = 'Save the Date | ' + convite.marca;
+
+document.getElementById('marcaLoading').textContent =
+  convite.marca;
+
+document.getElementById('nome1').textContent = convite.nome;
+document.getElementById('nome2').textContent = convite.nome2;
+
+document.getElementById('curso').textContent =
+  convite.curso;
+
+document.getElementById('assinatura').textContent =
+  convite.marca + ' • 2027';
+
+const capa = document.getElementById('capa');
+
+const foto = document.getElementById('foto');
+
+const envelope = document.getElementById('envelope');
+
+const toque = document.getElementById('toque');
+
+const loading = document.getElementById('carregamento');
+
+const movimentoReduzido = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+
+const esperar = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+// =========================================
+// CARREGAR FOTO
+// =========================================
+
+function carregarFoto() {
+
+  return new Promise(resolve => {
+
+    foto.onload = () => resolve(true);
+
+    foto.onerror = function() {
+
+      foto.style.display = 'none';
+
+      capa.style.background = convite.corMusgo;
+
+      resolve(false);
+
+    };
+
+    foto.src = convite.foto;
+
+  });
+
+}
+
+// =========================================
+// PRÉ-CARREGAR FUNDO FINAL
+// =========================================
+
+function carregarFundoFinal() {
+
+  return new Promise(resolve => {
+
+    const img = new Image();
+
+    img.onload = () => resolve(true);
+
+    img.onerror = () => resolve(false);
+
+    img.src = convite.fundoFinal;
+
+  });
+
+}
+
+// =========================================
+// PRÉ-CARREGAR CINCO FRAMES
+// =========================================
+
+const frames = convite.envelope.map(arquivo => {
+
+  const img = document.createElement('img');
+
+  img.className = 'frame-envelope';
+
+  img.alt = '';
+
+  img.setAttribute('aria-hidden', 'true');
+
+  envelope.prepend(img);
+
+  const pronto = new Promise(resolve => {
+
+    img.onload = () => resolve(true);
+
+    img.onerror = () => resolve(false);
+
+    img.src = arquivo;
+
+  });
+
+  return { img, pronto };
+
+});
+
+// =========================================
+// ANIMAÇÃO DO ENVELOPE
+// =========================================
+
+let framesDisponiveis = [];
+
+let abrindo = false;
+
+function mostrarFrame(indice) {
+
+  frames.forEach(frame => {
+
+    frame.img.classList.remove('ativo');
+
+  });
+
+  framesDisponiveis[indice]?.img.classList.add('ativo');
+
+}
+
+function finalizarAbertura() {
+
+  envelope.classList.add('finalizado');
+
+  capa.classList.add('revelada', 'abertura-finalizada');
+
+  document.documentElement.classList.remove('travado');
+
+  document.body.classList.remove('travado');
+
+}
+
+async function abrirEnvelope() {
+
+  if (abrindo) return;
+
+  abrindo = true;
+
+  toque.classList.add('oculto');
+
+  envelope.disabled = true;
+
+  if (movimentoReduzido) {
+
+    finalizarAbertura();
+
+    return;
+
+  }
+
+  // ABERTURA PROGRESSIVA DO ENVELOPE
+
+  for (let i = 0; i < framesDisponiveis.length; i++) {
+
+    mostrarFrame(i);
+
+    await esperar(convite.tempoFrame);
+
+  }
+
+  // REVELAR IDENTIDADE VISUAL
+
+  capa.classList.add('revelada');
+
+  // ENVELOPE DESLIZA PARA BAIXO
+
+  envelope.classList.add('deslizando');
+
+  await esperar(convite.tempoDeslizamento);
+
+  finalizarAbertura();
+
+}
+
+envelope.addEventListener('click', abrirEnvelope);
+
+// =========================================
+// INICIALIZAR CONVITE
+// =========================================
+
+async function iniciar() {
+
+  const carregamentoCompleto = Promise.all([
+
+    carregarFoto(),
+
+    ...frames.map(frame => frame.pronto),
+
+    carregarFundoFinal()
+
+  ]);
+
+  const resultado = await Promise.race([
+
+    carregamentoCompleto,
+
+    esperar(15000).then(() => null)
+
+  ]);
+
+  if (resultado) {
+
+    framesDisponiveis = frames.filter(
+
+      (_, indice) => resultado[indice + 1]
+
+    );
+
+  } else {
+
+    framesDisponiveis = frames.filter(
+
+      frame => frame.img.complete &&
+               frame.img.naturalWidth > 0
+
+    );
+
+  }
+
+  if (framesDisponiveis.length > 0) {
+
+    mostrarFrame(0);
+
+    envelope.disabled = false;
+
+  } else {
+
+    finalizarAbertura();
+
+  }
+
+  loading.classList.add('oculto');
+
+}
+
+// =========================================
+// ARTE COMPLETA
+// =========================================
+
+if (convite.arteCompleta) {
+
+  document.getElementById('identidade').style.display =
+    'none';
+
+}
+
+// =========================================
+// CONTAGEM REGRESSIVA
+// =========================================
+
+const prazoBaile = new Date(convite.dataBaile).getTime();
+
+function atualizarContagem() {
+  const faltam = Math.max(0, Math.ceil((prazoBaile - Date.now()) / 1000));
+
+  if (!Number.isFinite(faltam)) return;
+
+  const dias = Math.floor(faltam / 86400);
+  const horas = Math.floor((faltam % 86400) / 3600);
+  const minutos = Math.floor((faltam % 3600) / 60);
+  const segundos = faltam % 60;
+
+  document.getElementById('dias').textContent =
+    String(dias).padStart(3, '0');
+  document.getElementById('horas').textContent =
+    String(horas).padStart(2, '0');
+  document.getElementById('minutos').textContent =
+    String(minutos).padStart(2, '0');
+  document.getElementById('segundos').textContent =
+    String(segundos).padStart(2, '0');
+
+  if (faltam === 0) {
+    document.getElementById('contagem-legenda').textContent =
+      'CHEGOU O GRANDE DIA!';
+    document.getElementById('contagem-valores').style.display = 'none';
+  }
+}
+
+atualizarContagem();
+setInterval(atualizarContagem, 1000);
+
+// =========================================
+// WHATSAPP
+// =========================================
+
+const mensagem = encodeURIComponent(
+  'Pode confirmar minha presença! '
+);
+
+document.getElementById('whatsapp').href =
+  'https://wa.me/' + convite.whatsapp + '?text=' + mensagem;
+
+iniciar();
+
+</script>
+
+</body>
+</html>
